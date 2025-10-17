@@ -1,36 +1,176 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FarmaForce Dashboard
 
-## Getting Started
+A modern, responsive dashboard for pharmaceutical sales representatives built with Next.js, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 🔐 Authentication
+- **Protected Routes**: Dashboard is only accessible after successful login
+- **Automatic Redirects**: Users are redirected to login if not authenticated
+- **Persistent Sessions**: Login state is maintained across browser sessions
+
+### 📱 Dashboard Components
+
+#### 1. **Dynamic Greeting**
+- Shows "Good Morning", "Good Afternoon", or "Good Evening" based on system time
+- Displays user's name from signup details
+
+#### 2. **User Profile**
+- Profile image displayed on the right side of the header
+- Uses placeholder image: `assets/user img.jpg`
+
+#### 3. **Today's Target Section**
+- Progress card showing "Today's Target: 87% Achieved"
+- Circular progress indicator with 87% completion
+- Medical-themed background icons (pills, stethoscopes, beakers, crosses)
+- Default static value (87%) - can be made editable later
+
+#### 4. **Quick Access Grid**
+- 6 cards arranged in 2 rows, 3 per row
+- Each card has unique styling and icons:
+  - **Schedule** 📅 - Light blue theme
+  - **KPI Dashboard** 📊 - Light green theme
+  - **AI Recommendation** 🤖 - Light purple theme
+  - **Alerts** ⚠️ - Light orange theme
+  - **Communication** ✉️ - Light pink theme
+  - **Performance** 📈 - Light teal theme
+
+#### 5. **Today's Appointments**
+- List of appointments in card format
+- Default appointments:
+  - Dr. Mehta - Cardiologist - 11:30 AM
+  - Dr. Johnson - Neurologist - 2:00 PM
+- Each appointment has a "Details" button
+
+#### 6. **Floating Action Button**
+- Blue circular chat button at bottom-right corner
+- Positioned as shown in the design
+
+### 🎨 Styling Features
+- **Rounded Corners**: All cards and buttons use rounded corners
+- **Soft Background Colors**: Subtle, professional color scheme
+- **Shadow Effects**: Cards have subtle shadows for depth
+- **Responsive Design**: Uses flexbox/grid for layout
+- **Hover Effects**: Interactive elements have hover states
+
+## File Structure
+
+```
+src/
+├── app/
+│   ├── auth/
+│   │   ├── login/page.tsx      # Login page
+│   │   ├── signup/page.tsx     # Signup page
+│   │   └── ...
+│   ├── dashboard/
+│   │   └── page.tsx            # Main dashboard page
+│   ├── layout.tsx              # Root layout with AuthProvider
+│   └── page.tsx                # Landing page
+├── components/
+│   └── ProtectedRoute.tsx      # Route protection component
+├── contexts/
+│   └── AuthContext.tsx         # Authentication context
+└── assets/
+    ├── user img.jpg            # User profile placeholder
+    └── blue logo.png           # FarmaForce logo
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup & Usage
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. **Installation**
+```bash
+cd App/frontend
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2. **Start Development Server**
+```bash
+npm run dev
+```
 
-## Learn More
+### 3. **Access the Application**
+- **Landing Page**: `http://localhost:3000`
+- **Login**: `http://localhost:3000/auth/login`
+- **Signup**: `http://localhost:3000/auth/signup`
+- **Dashboard**: `http://localhost:3000/dashboard` (requires login)
 
-To learn more about Next.js, take a look at the following resources:
+### 4. **Authentication Flow**
+1. User visits landing page
+2. If not logged in, redirected to login page
+3. After successful login, redirected to dashboard
+4. Dashboard is protected - only accessible to authenticated users
+5. If accessed without authentication, redirected to login
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Technical Implementation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### **Authentication Context**
+- Manages user state across the application
+- Handles login/logout operations
+- Provides authentication status to components
 
-## Deploy on Vercel
+### **Protected Routes**
+- `ProtectedRoute` component wraps dashboard
+- Automatically redirects unauthenticated users
+- Shows loading state during authentication checks
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### **State Management**
+- User data stored in localStorage
+- Authentication token management
+- Automatic session restoration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### **Responsive Design**
+- Mobile-first approach
+- Tailwind CSS for styling
+- Flexible grid layouts
+
+## Customization
+
+### **Modifying Target Percentage**
+The default 87% target can be changed in `dashboard/page.tsx`:
+```typescript
+// Change this value to update the target
+const targetPercentage = 87;
+```
+
+### **Adding New Quick Access Items**
+Modify the `quickAccessItems` array in the dashboard:
+```typescript
+const quickAccessItems = [
+  // ... existing items
+  { title: "New Feature", icon: "🆕", bgColor: "bg-gray-50", iconColor: "text-gray-600" }
+];
+```
+
+### **Updating Appointments**
+Modify the `appointments` array to show different appointments:
+```typescript
+const appointments: Appointment[] = [
+  {
+    id: "3",
+    doctorName: "Dr. New",
+    specialty: "Dermatologist",
+    time: "3:30 PM",
+  }
+];
+```
+
+## Backend Integration
+
+The dashboard is designed to work with the existing backend API:
+- **Login Endpoint**: `POST /api/auth/login`
+- **Signup Endpoint**: `POST /api/auth/signup`
+- **User Data**: Stored in localStorage after successful authentication
+
+## Browser Compatibility
+
+- Modern browsers with ES6+ support
+- Responsive design for mobile and desktop
+- Touch-friendly interface for mobile devices
+
+## Future Enhancements
+
+- **Real-time Updates**: Live data from backend APIs
+- **Editable Targets**: Allow users to modify target percentages
+- **Dynamic Appointments**: Fetch appointments from backend
+- **User Preferences**: Customizable dashboard layout
+- **Notifications**: Real-time alerts and updates
